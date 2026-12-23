@@ -6,8 +6,10 @@
 :root{--bg:#f3faff;--surface:#fff;--ink:#263840;--muted:#52616b;--line:#dde7ef;--line2:#c6d5e1;--accent:#2272b0;--accent-d:#1c659d;--soft:#e8f4fd;--coral:#e0675a;--coral-d:#a93c30;
 --amber:#fff6e2;--amber-ink:#73550f;--amber-line:#f0dca6;--rose:#fdedf0;--rose-ink:#9c3346;--mint:#e8f6ef;--mint-ink:#1f6547;
 --font:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--disp:var(--font)}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;background:radial-gradient(circle at 8% -5%,#dff0ff 0,transparent 38%),radial-gradient(circle at 95% 5%,#ffe6df 0,transparent 34%),linear-gradient(120deg,#f3faff,#fffaf2 50%,#fff3f1) fixed;color:var(--ink);font:500 16px/1.5 var(--font)}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;background:#fff}
+/* the page color is its own layer, screen only: some apps print the body background into the paper margins */
+@media screen{body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 8% -5%,#dff0ff 0,transparent 38%),radial-gradient(circle at 95% 5%,#ffe6df 0,transparent 34%),linear-gradient(120deg,#f3faff,#fffaf2 50%,#fff3f1)}}
+body{margin:0;color:var(--ink);font:500 16px/1.5 var(--font)}
 h1,h2,h3{font-family:var(--disp);font-weight:900;letter-spacing:-.01em;line-height:1.2;margin:0;text-wrap:balance}
 h1{font-size:clamp(28px,4vw,38px)}h2{font-size:22px}h3{font-size:17px}
 p{margin:0}a{color:var(--accent-d)}button,input,select,textarea{font:inherit;color:inherit}
@@ -97,7 +99,7 @@ select{-webkit-appearance:none;appearance:none;min-height:46px;padding-right:38p
 @media(max-width:620px){.wk{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:380px){nav{padding:6px 2px;gap:0}nav button{font-size:14px;padding:6px 2px;gap:3px;min-width:0}nav .full{padding:0 6px}.big>*{min-width:0}#sheet .ft{overflow-wrap:anywhere}.paper{padding:18px 14px}#sheet .it{grid-template-columns:minmax(0,1fr)}#sheet .mini .sh{max-width:200px}#sheet .it:not(.mini) .sh{float:none;width:100%;margin:8px 0}h1{overflow-wrap:anywhere}.big{align-items:flex-start!important}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-@media print{@page{size:letter;margin:.65in}body{background:#fff}nav,.noprint,#toast{display:none!important}.app,.hand{display:block;margin:0}main{padding:0;max-width:none}.paper{border:0;box-shadow:none;padding:0}
+@media print{@page{size:letter;margin:.65in}nav,.noprint,#toast{display:none!important}.app,.hand{display:block;margin:0}main{padding:0;max-width:none}.paper{border:0;box-shadow:none;padding:0}
 #sheet{font-size:10.5pt;line-height:1.38}#sheet h2,#sheet h3{break-after:avoid}#sheet li,#sheet .q,#sheet pre,#sheet .ft{break-inside:avoid}#sheet .it{break-inside:avoid;margin-top:9pt;padding-top:8pt}#sheet .mini{grid-template-columns:1.25in minmax(0,1fr) .72in;margin-top:5pt;padding-top:5pt}#sheet .mini .q img{width:.72in}#sheet .mini h2{font-size:11pt}#sheet .mini .by,#sheet .mini p{font-size:9pt}#sheet .sh{max-width:2.9in}#sheet .mini .sh{max-width:none}a{color:inherit}}
 </style></head><body>
 <div class="air" id="air" aria-hidden="true"></div><div class="app"><nav aria-label="Main" id="nav"></nav><main id="main" tabindex="-1" style="outline:0"></main></div><div id="toast" role="status"></div>
