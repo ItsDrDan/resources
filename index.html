@@ -2557,7 +2557,7 @@ function reAdd(id){const i=by[id];document.querySelectorAll(`[data-add="${CSS.es
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if('nfhand'in d){P.title='Welcome to FCC Chemistry';P.ids=NF.map(g=>g.id);P.msg='';P.style='full';save();go('hand');return}
  if('wkhand'in d){P.title=wkTitle();P.ids=wkStart();P.msg='';P.style='short';save();go('hand');return}
- if(d.go){if(d.go==='week'){go('week/'+W.c+'/'+W.ch);return}if(d.go==='lib'){F={k:'',c:'',ch:'',q:''};lim=60}go(d.go)}else if(d.kind){F.k=d.kind;F.q='';lim=60;go('lib')}else if(d.open){draw.y=scrollY;draw.from=cur;go('item/'+d.open)}
+ if(d.go){if(d.go==='week'){go('week/'+W.c+'/'+W.ch);return}if(d.go==='lib'){F={k:'',c:'',ch:'',q:''};lim=60}go(d.go)}else if(d.kind){if(!/^lib/.test(cur))F.c=F.ch='';/* a course picked on another page must not hide items */F.k=d.kind;F.q='';lim=60;go('lib')}else if(d.open){draw.y=scrollY;draw.from=cur;go('item/'+d.open)}
  else if('back'in d)draw.from!=null?history.back():go('lib')
  else if(d.add){const n=P.ids.indexOf(d.add);n<0?P.ids.push(d.add):P.ids.splice(n,1);save();toast(n<0?'Added to your handout':'Removed from your handout');if(cur==='hand')draw();else{reAdd(d.add);nav(cur.startsWith('item')||cur==='lib'?'lib':cur.split('/')[0])}}
  else if(d.kit)useKit(+d.kit);else if(d.up){const n=+d.up;[P.ids[n-1],P.ids[n]]=[P.ids[n],P.ids[n-1]];save();draw()}
