@@ -1,0 +1,16 @@
+{
+  "title": "Dr. Dan's Resource Library",
+  "author": "Dr. Dan (ItsDrDan)",
+  "course": "All courses",
+  "description": "Every study game, virtual lab, simulation, lecture video and teaching resource, with how-to guides and a handout maker for colleagues.",
+  "status": "working",
+  "display": false,
+  "kind": "not a study game: keep off the Study Hub and the FCC-Chem/tools catalog",
+  "provides": [
+    {
+      "what": "Searchable library of everything Dr. Dan has made, with how-to guides and a handout maker (print, Word, email)",
+      "where": "index.html",
+      "use": "Send colleagues the link. Built from Study Games/Dr. Dan Master Resource; do not edit index.html by hand"
+    }
+  ]
+}
